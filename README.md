@@ -1,6 +1,6 @@
 # Yuri Barreira
 
-**Senior Cloud & DevOps Engineer**
+**Cloud Platform | Databricks, GCP & DevOps Analyst**
 
 I build cloud and data-platform automation, Python services, and developer tools. My background runs from hands-on, 24/7 telecom datacenters to Databricks on GCP, with a focus on making production work easier to deploy, troubleshoot, and recover.
 
