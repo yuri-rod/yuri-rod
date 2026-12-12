@@ -25,6 +25,9 @@ At work, that means Terraform, Python, FastAPI, Databricks Apps, Lakeflow Jobs, 
 - [Smart TV Remote #3](https://github.com/yuri-rod/smart-tv-remote-swift/pull/3) (merged in my project): build arm64 and x86_64 separately and verify both slices before packaging the universal macOS binary.
 
 ## Upstream contributions
+
+- [Fly.io CLI #5309](https://github.com/superfly/flyctl/pull/5309) (shipped in [flyctl v0.5.6](https://github.com/superfly/flyctl/releases/tag/v0.5.6)): validate Tigris bucket names before creation and explain which naming rule failed.
+- [Next.js #100391](https://github.com/vercel/next.js/pull/100391) (open): narrow Turbopack's file tracing for workspace WASM imports. In the reporter's reproduction, the proposed fix reduced trace entries from 5,404 to 127.
 - [Databricks Terraform Provider #6091](https://github.com/databricks/terraform-provider-databricks/pull/6091) (open): fix replacement planning for budget filter changes, with 17 regression cases covering Terraform resource diffs.
 - [Railpack #772](https://github.com/railwayapp/railpack/pull/772) (open): preserve the pinned Gradle version instead of silently resolving a different release.
 
