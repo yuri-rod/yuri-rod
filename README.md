@@ -2,9 +2,9 @@
 
 **Cloud Platform | Databricks, GCP & DevOps Analyst**
 
-I build cloud and data-platform automation, Python services, and developer tools. My background runs from hands-on, 24/7 telecom datacenters to Databricks on GCP, with a focus on making production work easier to deploy, troubleshoot, and recover.
+I build automation for cloud and data platforms, plus Python services and tools that make developers' lives easier. I started out hands-on in 24/7 telecom datacenters and now work mostly with Databricks on GCP, always focused on making production easier to deploy, debug, and recover when things go sideways.
 
-At work, that means Terraform, Python, FastAPI, Databricks Apps, Lakeflow Jobs, and CI/CD. In my public projects, I work on practical problems around data processing, recovery, and coding-agent workflows.
+Day to day that means Terraform, Python, FastAPI, Databricks Apps, Lakeflow Jobs, and CI/CD. On my own time, I tinker with practical stuff around data processing, recovery, and coding-agent workflows.
 
 ## Selected projects
 
