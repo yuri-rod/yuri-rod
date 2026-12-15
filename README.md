@@ -9,7 +9,6 @@ Day to day that means Terraform, Python, FastAPI, Databricks Apps, Lakeflow Jobs
 ## Stuff I've built
 
 | Project | What it does |
-| --- | — |
 | [MLX RenderPauser](https://github.com/yuri-rod/mlx-render-pauser) | Lets you pause and resume local MLX video renders, keep track of queued shots, and pick back up after restarting the controller. |
 | [Subzero](https://github.com/yuri-rod/subzero) | Cleans up, validates, and translates subtitles, with a persistent SQLite worker queue, restart recovery, and regression tests for cleanup failures and file permissions. |
 | [Agent Safepoint](https://github.com/yuri-rod/agent-safepoint) | Checkpoints for Rust workspaces, with content verification before you restore. Brings your files back without touching Git history. |
