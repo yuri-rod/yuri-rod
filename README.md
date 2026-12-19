@@ -6,12 +6,54 @@ I build automation for cloud and data platforms, plus Python services and tools 
 
 Day to day that means Terraform, Python, FastAPI, Databricks Apps, Lakeflow Jobs, and CI/CD. On my own time, I tinker with practical stuff around data processing, recovery, and coding-agent workflows.
 
-## Stuff I've built
+## Merged upstream
+
+### [MLX Forge #110](https://github.com/dgrauet/mlx-forge/pull/110) · Native 5-bit and 6-bit Quantization
+
+I added 5-bit and 6-bit weight conversion for Apple Silicon. In my [LTX-2.5 22B benchmark](https://github.com/dgrauet/mlx-forge/pull/110#issue-6537436813), the DiT weights took **15.96 GB at Q6** compared with **20.59 GB at Q8**, a **22.5% reduction on disk**. The [maintainer added tests](https://github.com/dgrauet/mlx-forge/pull/110#issuecomment-7670663391) covering 12 combinations of bit width and group size.
+
+[Merged Dec 13, 2026 · `02e3507`](https://github.com/dgrauet/mlx-forge/commit/02e3507a89d584cf4823c9afa56d61fbca345486) · [Approval](https://github.com/dgrauet/mlx-forge/pull/110#pullrequestreview-6319298967) · [PR CI 7/7](https://github.com/dgrauet/mlx-forge/actions/runs/49099083770) · [Main CI 7/7](https://github.com/dgrauet/mlx-forge/actions/runs/49099438726)
+
+<details>
+<summary>Português</summary>
+
+Implementei suporte à quantização de 5 e 6 bits no pipeline de conversão do MLX Forge, ampliando as opções de otimização de modelos para Apple Silicon. A contribuição foi incorporada ao upstream após revisão colaborativa com o mantenedor, com cobertura de 12 combinações de quantização e sete jobs de CI aprovados.
+
+</details>
+
+## Under review
+
+### [LTX-2-MLX #258](https://github.com/dgrauet/ltx-2-mlx/pull/258) · FP32 Test Isolation on Apple M5 Pro
+
+I isolated LoRA and checkpoint swap tests affected by TF32 rounding. In my [M5 Pro validation](https://github.com/dgrauet/ltx-2-mlx/pull/258#issue-6982377294), **all 32 focused tests passed**, up from 28. All **194 related regression tests** passed too. The patch keeps the original references, assertions, tolerances and production code unchanged.
+
+Awaiting maintainer review and workflow approval · [`c7359d2`](https://github.com/dgrauet/ltx-2-mlx/commit/c7359d240d294e3ef8ea96faa78f5fbe4d37ccdb) · [Automated review](https://github.com/dgrauet/ltx-2-mlx/pull/258#pullrequestreview-6320596333) · [CI](https://github.com/dgrauet/ltx-2-mlx/actions/runs/49126708144) · [Relock workflow](https://github.com/dgrauet/ltx-2-mlx/actions/runs/49126708113)
+
+<details>
+<summary>Português</summary>
+
+Investiguei falhas de precisão numérica em testes de LoRA e checkpoint swapping no Apple M5 Pro. Desenvolvi uma solução isolada para controlar a influência de TF32, preservando as referências, tolerâncias e assertions originais. A validação publicada no PR demonstra a resolução das quatro falhas investigadas, sem novas regressões reportadas ou alterações no código de produção.
+
+</details>
+
+## Projects I maintain
+
+### [Subzero](https://github.com/yuri-rod/subzero) · Managed Ollama Process Lifecycle
+
+Subzero cleans up, validates and translates subtitles with a persistent SQLite worker queue. I replaced `launchd` with a child process that Subzero manages directly. After a restart, it checks the saved process records before stopping an Ollama instance.
+
+[On `main` since Dec 15, 2026 · `bd1bbf0`](https://github.com/yuri-rod/subzero/commit/bd1bbf0bc59425595c7415582e04320d49b98b7a) · [Lifecycle tests](https://github.com/yuri-rod/subzero/blob/bd1bbf0bc59425595c7415582e04320d49b98b7a/tests/test_compute.py) · [CI run](https://github.com/yuri-rod/subzero/actions/runs/49531607363)
+
+<details>
+<summary>Português</summary>
+
+Refatorei o gerenciamento do ciclo de vida do Ollama no Subzero, substituindo a dependência de launchd por controle direto de processos, registro de ownership e recuperação de estado após reinicializações.
+
+</details>
 
 | Project | What it does |
 | --- | --- |
 | [MLX RenderPauser](https://github.com/yuri-rod/mlx-render-pauser) | Lets you pause and resume local MLX video renders, keep track of queued shots, and pick back up after restarting the controller. |
-| [Subzero](https://github.com/yuri-rod/subzero) | Cleans up, validates, and translates subtitles, with a persistent SQLite worker queue, restart recovery, and regression tests for cleanup failures and file permissions. |
 | [Agent Safepoint](https://github.com/yuri-rod/agent-safepoint) | Checkpoints for Rust workspaces, with content verification before you restore. Brings your files back without touching Git history. |
 | [CRM ETL Toolkit](https://github.com/yuri-rod/crm-etl-toolkit) | Cleans and validates CSV/XLSX contacts through a local FastAPI workflow. Comes with a synthetic pipeline example that runs without a CRM account. |
 | [Backchannel](https://github.com/yuri-rod/backchannel) | A Python standard-library bridge for reading local coding-agent sessions and queuing replies, with token authentication, upload limits, and workspace-scoped discovery. |
@@ -19,7 +61,6 @@ Day to day that means Terraform, Python, FastAPI, Databricks Apps, Lakeflow Jobs
 ## Apple Silicon and macOS
 
 - **[LTX-2-MLX #246](https://github.com/dgrauet/ltx-2-mlx/pull/246)** (open): loads mixed-precision video checkpoints on Apple Silicon, including 5- and 6-bit affine weights and MXFP/NVFP, while keeping LoRA support in low-memory streaming. In my M5 Pro benchmark, the mixed-precision LTX-2.5 DiT checkpoint went from 20.59 GB (Q8) to 13.20 GB, about 36% smaller on disk. The [maintainer independently ran 425 tests](https://github.com/dgrauet/ltx-2-mlx/pull/246#pullrequestreview-6169980348) on an M2 Pro.
-- **[MLX Forge #110](https://github.com/dgrauet/mlx-forge/pull/110)** (Merged) added 5- and 6-bit checkpoint conversion for the LTX-2-MLX loader. All seven checks passed [on the PR](https://github.com/dgrauet/mlx-forge/actions/runs/49099083770) and [on `main`](https://github.com/dgrauet/mlx-forge/actions/runs/49099438726) at [`02e3507`](https://github.com/dgrauet/mlx-forge/commit/02e3507a89d584cf4823c9afa56d61fbca345486).
 - **Qt Base** (merged): fixed [accessible interface lifetime](https://github.com/qt/qtbase/commit/b74d6cb3c5e8418602494ae549b60839d88ef858) (shipped in Qt 6.12.1), [stale Cocoa elements](https://github.com/qt/qtbase/commit/0555d48cf41757b771dc17991e92bf26d5736f53), and [table cells without a view row](https://github.com/qt/qtbase/commit/88ec483ce84d7bb2ac3fd3dd9c275bba2de633e3). A few more changes on Qt's development branch cover [element destruction notifications](https://github.com/qt/qtbase/commit/9c259cf2baeeb0b9e558339b209e9d412904f2c1), [parent lookup for retained placeholder cells](https://github.com/qt/qtbase/commit/c3924876675a3e41d46a05c2831148fd1ff71119), and [reliable window focus in accessibility tests](https://github.com/qt/qtbase/commit/522d5250f9831311a5d8dd15ce7e9873cc7b1a50).
 - **qBittorrent** (closed without merge): prototyped a [post-packaging macOS DMG smoke test #25048](https://github.com/qbittorrent/qBittorrent/pull/25048) and proposed a [workaround for the first-run Cocoa dialog crash #24937](https://github.com/qbittorrent/qBittorrent/pull/24937).
 - **[Smart TV Remote #3](https://github.com/yuri-rod/smart-tv-remote-swift/pull/3)** (merged in my project): builds `arm64` and `x86_64` separately and checks both slices before packaging the universal macOS binary.
