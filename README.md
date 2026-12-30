@@ -21,6 +21,14 @@ Implementei suporte à quantização de 5 e 6 bits no pipeline de conversão do 
 
 </details>
 
+### [LTX-2-MLX #246](https://github.com/dgrauet/ltx-2-mlx/pull/246) · Mixed-precision video on Apple Silicon
+
+I added per-layer mixed-precision loading and low-memory LoRA support. The [maintainer ran 425 tests](https://github.com/dgrauet/ltx-2-mlx/pull/246#pullrequestreview-6169980348) on an M2 Pro. My mixed LTX-2.5 DiT takes about 13.20 GB on disk, down from 20.59 GB at Q8.
+
+I then tested whether calibrating on 64 prompts instead of 8 would improve video fidelity at the same size. Across 24 held-out prompts, video cosine against BF16 changed by **−0.000180**. The 95% interval included zero and fell short of my +0.010 target. [Results and paired scores](https://huggingface.co/mlx-community/LTX-2.5-22B-Distilled-DiT-MXFP4-6bit-8bit-Calibrated/blob/main/benchmarks/rope-2026-12-30.md)
+
+[Merged Dec 22, 2026 · `55f5fc2`](https://github.com/dgrauet/ltx-2-mlx/commit/55f5fc2bc3a85e2fe3793e18590fceffc8048cdd)
+
 ## Under review
 
 ### [LTX-2-MLX #258](https://github.com/dgrauet/ltx-2-mlx/pull/258) · FP32 Test Isolation on Apple M5 Pro
@@ -62,7 +70,6 @@ Refatorei o gerenciamento do ciclo de vida do Ollama no Subzero, substituindo a 
 
 - **[SVT-AV2 reconstruction polling](https://github.com/yuri-rod/SVT-AV2/commit/1643f4e9869feac54d933132d96bb057567ba20c)** (my fork). I traced a busy loop in the encoder CLI when writing reconstructed frames with `-o`. On my M5 Pro, letting the CLI sleep for 1 ms when both output queues were idle cut median CPU time by **36% and 43%** on two 24-frame clips. The bitstreams and reconstructed frames matched byte for byte. Elapsed time was about the same.
 - **Muse Glimmer 1.5 30B MLX 4-bit** ([model](https://huggingface.co/yuri-rod/Muse-Glimmer-1.5-30B-Uncensored-MLX-4bit)): converted a 30B dense multimodal model to MLX affine 4-bit G64, 5.243 bpw with the vision tower left in BF16, 19.5 GB across four shards on an M5 Pro. The measurement was the hard part. The omlx bench reported 124 tok/s through Splash where a direct request gave 55, because engines batch SSE chunks differently, so I rebuilt the harness to count `completion_tokens` from the stream usage block. mlx-vlm 0.8.5 also drops `use_ij_pos_encoding` for this family at convert time, a bug that only shows up on non-square images. The abliteration survived RTN 4-bit with no refusal creep at low or xhigh effort, so the mixed 4/6-bit fallback went unused. Head to head against a 35B-A3B MoE on the same box, the MoE decoded 90 vs 57 tok/s because only 3B params are active per token.
-- **[LTX-2-MLX #246](https://github.com/dgrauet/ltx-2-mlx/pull/246)** (open): loads mixed-precision video checkpoints on Apple Silicon, including 5- and 6-bit affine weights and MXFP/NVFP, while keeping LoRA support in low-memory streaming. In my M5 Pro benchmark, the mixed-precision LTX-2.5 DiT checkpoint went from 20.59 GB (Q8) to 13.20 GB, about 36% smaller on disk. The [maintainer independently ran 425 tests](https://github.com/dgrauet/ltx-2-mlx/pull/246#pullrequestreview-6169980348) on an M2 Pro.
 - **Qt Base** (merged): fixed [accessible interface lifetime](https://github.com/qt/qtbase/commit/b74d6cb3c5e8418602494ae549b60839d88ef858) (shipped in Qt 6.12.1), [stale Cocoa elements](https://github.com/qt/qtbase/commit/0555d48cf41757b771dc17991e92bf26d5736f53), and [table cells without a view row](https://github.com/qt/qtbase/commit/88ec483ce84d7bb2ac3fd3dd9c275bba2de633e3). A few more changes on Qt's development branch cover [element destruction notifications](https://github.com/qt/qtbase/commit/9c259cf2baeeb0b9e558339b209e9d412904f2c1), [parent lookup for retained placeholder cells](https://github.com/qt/qtbase/commit/c3924876675a3e41d46a05c2831148fd1ff71119), and [reliable window focus in accessibility tests](https://github.com/qt/qtbase/commit/522d5250f9831311a5d8dd15ce7e9873cc7b1a50).
 - **qBittorrent** (closed without merge): prototyped a [post-packaging macOS DMG smoke test #25048](https://github.com/qbittorrent/qBittorrent/pull/25048) and proposed a [workaround for the first-run Cocoa dialog crash #24937](https://github.com/qbittorrent/qBittorrent/pull/24937).
 - **[Smart TV Remote #3](https://github.com/yuri-rod/smart-tv-remote-swift/pull/3)** (merged in my project): builds `arm64` and `x86_64` separately and checks both slices before packaging the universal macOS binary.
